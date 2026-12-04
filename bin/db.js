@@ -6,10 +6,10 @@ let connection = null; // This variable is 'closed over'
 function createDbConnection() {
     if (!connection) {
         connection = mysql.createConnection({
-            host: 'localhost',
-            user: 'root',
-            password: '12345',
-            database: 'cs208demo'
+            host: process.env.DB_HOST || '127.0.0.1',
+            user: process.env.DB_USER,
+            password: process.env.DB_PASSWORD,
+            database: 'downtown_donuts'
         });
 
         connection.connect(err => {
