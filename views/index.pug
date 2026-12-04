@@ -1,23 +1,41 @@
 extends layout
 
 block content
-  h1= title
-  p Welcome to #{title}
-  ol
-  each val in todos
-    li
-      span= val.task + ' - '
-      if val.completed > 0
-        span Completed
-      else
-        span Not Completed
-      form(method='POST' action='/delete')
-        input(type='hidden', name='id', value=val.id)
-        button(type='submit') Delete
+  section.hero
+    p.eyebrow FAMILY-OWNED SINCE 1992
+    h1 Fresh mornings. Sweet traditions.
+    p Handcrafted donuts, locally roasted coffee, and a warm welcome. Start your day with Downtown Donuts.
+    .button-group
+      a.button(href='/menu') Explore our menu
+      a.button.button-secondary(href='/about') Meet Downtown Donuts
 
-  hr
-  h2 Add a new task
-  form(method='POST' action='/create')
-    label(for='task') Task:
-    input(type='text', name='task', id='task', required)
-    button(type='submit') Create Task
+  section.section(aria-labelledby='favorites-heading')
+    p.eyebrow MADE FRESH EVERY MORNING
+    h2#favorites-heading Your next favorite
+    .card-grid
+      article.card
+        h3 Classic Glazed
+        p Light, fluffy, and perfectly glazed.
+        p.price $2.50
+      article.card
+        h3 Boston Cream
+        p Bavarian cream filling with dark chocolate ganache.
+        p.price $3.50
+      article.card
+        h3 Cold Brew
+        p Slow-steeped for 18 hours. Smooth and bold.
+        p.price From $3.50
+
+  section.section.order-section(aria-labelledby='order-heading')
+    h2#order-heading A little sweetness, delivered.
+    p Explore ordering services below. These links are for the student prototype and do not place an order with this fictional shop.
+    .button-group
+      a.button(href='https://www.ubereats.com/') Uber Eats
+      a.button(href='https://www.doordash.com/') DoorDash
+      a.button(href='https://www.grubhub.com/') Grubhub
+
+  section.section(aria-labelledby='visit-heading')
+    h2#visit-heading Make us part of your morning.
+    p Visit 123 Main Street, Downtown.
+    p Monday–Friday: 6 AM–6 PM · Saturday–Sunday: 7 AM–4 PM
+    a.text-link(href='/comments') Share your experience
