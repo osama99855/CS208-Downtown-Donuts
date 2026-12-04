@@ -1,7 +1,29 @@
 doctype html
-html
+html(lang='en')
   head
-    title= title
-    link(rel='stylesheet', href='/stylesheets/style.css')
+    meta(charset='utf-8')
+    meta(name='viewport' content='width=device-width, initial-scale=1')
+    title #{title} | Downtown Donuts
+    link(rel='preconnect' href='https://fonts.googleapis.com')
+    link(rel='preconnect' href='https://fonts.gstatic.com' crossorigin)
+    link(href='https://fonts.googleapis.com/css2?family=Italianno&family=Montserrat:wght@400&display=swap' rel='stylesheet')
+    link(rel='stylesheet' href='/stylesheets/style.css')
   body
-    block content
+    a.skip-link(href='#main-content') Skip to main content
+    header.site-header
+      a.brand(href='/') Downtown Donuts
+      nav(aria-label='Main navigation')
+        a(href='/' aria-current=page === 'home' ? 'page' : false) Home
+        a(href='/menu' aria-current=page === 'menu' ? 'page' : false) Menu
+        a(href='/about' aria-current=page === 'about' ? 'page' : false) About Us
+        a(href='/comments' aria-current=page === 'comments' ? 'page' : false) Comments
+    main#main-content(tabindex='-1')
+      block content
+    footer.site-footer
+      p.brand Downtown Donuts
+      p Family-owned. Fresh every morning. Since 1992.
+      p 123 Main Street, Downtown
+      a(href='tel:+15558675309') (555) 867-5309
+      p Monday–Friday: 6 AM–6 PM
+      p Saturday–Sunday: 7 AM–4 PM
+      p CS208 student prototype · Osama Abdalrahman
