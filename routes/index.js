@@ -13,8 +13,6 @@ router.get('/about', (req, res) => {
   res.render('about', { title: 'Our Story', page: 'about' });
 });
 
-router.get('/comments', (req, res) => {
-  res.render('comments', { title: 'Customer Comments', page: 'comments' });
-});
+router.use('/comments', require('./comments'));
 
 module.exports = router;

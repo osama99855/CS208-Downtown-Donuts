@@ -1,0 +1,38 @@
+extends layout
+
+block content
+  section.hero
+    p.eyebrow THE COMMUNITY TABLE
+    h1 Your stories make our day.
+    p Tell us about your favorite donut, morning coffee, or latest visit.
+
+  section.section(aria-labelledby='form-heading')
+    h2#form-heading Leave a comment
+    p Please share only information you are comfortable making public.
+    if error
+      p.error(role='alert')= error
+    form#comment-form(method='POST' action='/comments')
+      label(for='name') Your name
+      input#name(name='name' required maxlength='80' autocomplete='name' value=draft.name || '')
+      label(for='message') Your comment
+      textarea#message(name='message' required maxlength='1000' aria-describedby='comment-help')= draft.message || ''
+      p#comment-help Plain text only. Maximum 1,000 characters.
+      button(type='submit') Post comment
+      p#submit-status(role='status' aria-live='polite')
+
+  section.section(aria-labelledby='comments-heading')
+    h2#comments-heading Around the table
+    if comments.length
+      each comment in comments
+        article.card.comment
+          h3= comment.name
+          time(datetime=new Date(comment.created_at).toISOString())= new Date(comment.created_at).toLocaleString('en-US')
+          p.comment-message= comment.message
+    else if !error
+      p No comments on this page yet.
+    nav.pagination(aria-label='Comments pages')
+      if pageNumber > 1
+        a.button(href='/comments?page=' + (pageNumber - 1)) Previous
+      span Page #{pageNumber}
+      if hasNext
+        a.button(href='/comments?page=' + (pageNumber + 1)) Next
