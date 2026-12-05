@@ -146,7 +146,7 @@ Additional checks to perform before submission:
 
 Ordering links open delivery service homepages rather than live shop
 listings. Contact information is supplied prototype content.
-The provided logo artwork has not yet been integrated.
+The header uses the supplied dark-background logo, cropped from BrandGuidelines.pdf.
 
 ## Completed Manual Checks
 
