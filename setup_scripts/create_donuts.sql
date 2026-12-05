@@ -1,0 +1,11 @@
+CREATE DATABASE IF NOT EXISTS downtown_donuts
+CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE downtown_donuts;
+
+CREATE TABLE IF NOT EXISTS comments (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(80) NOT NULL,
+    message VARCHAR(1000) NOT NULL,
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
