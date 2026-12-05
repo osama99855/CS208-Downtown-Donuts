@@ -147,3 +147,16 @@ Additional checks to perform before submission:
 Ordering links open delivery service homepages rather than live shop
 listings. Contact information is supplied prototype content.
 The provided logo artwork has not yet been integrated.
+
+## Completed Manual Checks
+
+- All four required pages returned HTTP 200.
+- An unknown page returned HTTP 404.
+- Whitespace-only, 10,000-character, and HTML comments returned HTTP 400.
+- Comments saved with timestamps and remained after refresh.
+- Pagination showed ten comments, with working Next and Previous links.
+- A stopped server produced a friendly message and preserved form text.
+- Rapid double-clicking created only one comment.
+- Narrow-window layouts and keyboard navigation were checked successfully.
+
+These checks were performed locally using curl and Chrome.
