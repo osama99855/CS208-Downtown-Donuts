@@ -1,0 +1,78 @@
+extends layout
+
+block content
+  section.hero
+    p.eyebrow HANDCRAFTED FRESH EVERY MORNING
+    h1 A little something for every craving.
+    p Discover our signature donuts, locally roasted coffee, and breakfast favorites.
+
+  section.section(aria-labelledby='donuts-heading')
+    h2#donuts-heading Signature donuts
+    .card-grid
+      each item in [['Classic Glazed', '$2.50', 'Light, fluffy, and perfectly glazed.'], ['Maple Bacon Bar', '$3.75', 'Maple glaze with crispy applewood bacon.'], ['Boston Cream', '$3.50', 'Bavarian cream and dark chocolate ganache.'], ['Blueberry Cake', '$3.25', 'Cake donut bursting with blueberries.'], ['Cinnamon Sugar Twist', '$2.75', 'Hand-twisted and tossed in cinnamon sugar.'], ['Strawberry Frosted', '$3.00', 'Strawberry glaze and rainbow sprinkles.'], ['Chocolate Old Fashioned', '$3.25', 'Sour cream donut with chocolate glaze.'], ['Lemon Poppy Seed', '$3.50', 'Bright lemon glaze with poppy seed crunch.'], ['Dulce de Leche', '$3.75', 'Caramel cream filling and dulce de leche drizzle.'], ['PB & J', '$3.75', 'Peanut butter glaze with raspberry jam filling.']]
+        article.card
+          h3= item[0]
+          p= item[2]
+          p.price= item[1]
+    h3 Donut holes
+    p Glazed, chocolate, or cinnamon sugar. Mix and match!
+    p Half dozen: $4.50 · Dozen: $7.99
+
+  section.section(aria-labelledby='coffee-heading')
+    h2#coffee-heading Coffee
+    p Locally roasted beans. Always fresh.
+    .table-scroll
+      table
+        caption Coffee prices by size
+        thead
+          tr
+            th(scope='col') Drink
+            th(scope='col') Small
+            th(scope='col') Medium
+            th(scope='col') Large
+        tbody
+          each drink in [['Drip Coffee', '$2.25', '$2.75', '$3.25'], ['Cold Brew', '$3.50', '$4.00', '$4.50'], ['Espresso — double shot', '$3.00', '—', '—'], ['Americano', '$3.25', '$3.75', '$4.25'], ['Latte', '$4.25', '$4.75', '$5.25'], ['Cappuccino', '$4.25', '$4.75', '$5.25'], ['Mocha', '$4.75', '$5.25', '$5.75'], ['Vanilla Chai Latte', '$4.50', '$5.00', '$5.50']]
+            tr
+              th(scope='row')= drink[0]
+              td= drink[1]
+              td= drink[2]
+              td= drink[3]
+    h3 Make it yours
+    p Extra shot +$0.75 · Flavored syrup +$0.50
+    p Oat, almond, or soy milk +$0.60
+    p Whipped cream +$0.50 · Cold foam +$0.75
+
+  section.section(aria-labelledby='more-heading')
+    h2#more-heading Drinks & breakfast bites
+    .card-grid
+      article.card
+        h3 Other drinks
+        ul
+          li Fresh Squeezed OJ — $3.50
+          li Hot Chocolate — $3.75
+          li Iced Tea, sweet or unsweet — $2.50
+          li Lemonade — $2.75
+          li Milk: whole, chocolate, or strawberry — $2.00
+          li Apple Cider, seasonal — $3.50
+      article.card
+        h3 Breakfast bites
+        ul
+          li Egg & Cheese Croissant — $5.50
+          li Bacon Breakfast Sandwich — $6.25
+          li Avocado Toast — $5.75
+          li Yogurt Parfait — $4.50
+      article.card
+        h3 Share something sweet
+        p Catering is available.
+        p
+          a(href='tel:+15558675309') Call (555) 867-5309
+        p
+          a(href='mailto:catering@downtowndonuts.com') Email about catering
+
+  section.section.order-section(aria-labelledby='delivery-heading')
+    h2#delivery-heading Find your delivery service
+    p Prototype links open the ordering platforms, not a live Downtown Donuts listing.
+    .button-group
+      a.button(href='https://www.ubereats.com/') Uber Eats
+      a.button(href='https://www.doordash.com/') DoorDash
+      a.button(href='https://www.grubhub.com/') Grubhub

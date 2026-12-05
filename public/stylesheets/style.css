@@ -227,3 +227,34 @@ textarea:focus-visible {
     transform: translateY(-2px);
   }
 }
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+caption {
+  text-align: left;
+  padding-bottom: 12px;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--green);
+}
+
+th {
+  font-weight: 400;
+}
+
+thead {
+  background: var(--green);
+  color: var(--seasalt);
+}
